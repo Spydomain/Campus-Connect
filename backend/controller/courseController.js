@@ -6,8 +6,8 @@ const createCourse = async (req, res) => {
     console.log(req.body);
     
     try {
-        const { title, description, code, credit, semester } = req.body;
-        const facultyId = req.user.id;
+        const { title, description, code, credit, semester, facultyId, isActive } = req.body;
+        const assignedFacultyId = facultyId || req.user.id;
 
         if (!title || !description || !code || !credit || !semester) {
             return res.status(400).json({
@@ -31,10 +31,11 @@ const createCourse = async (req, res) => {
             code,
             credit,
             semester,
-            facultyId
+            facultyId: assignedFacultyId,
+            isActive: isActive !== undefined ? isActive : true
         });
 
-        await createActivityLog(facultyId, 'created', 'course', newCourse.id, `Created course: ${title} (${code})`, req);
+        await createActivityLog(assignedFacultyId, 'created', 'course', newCourse.id, `Created course: ${title} (${code})`, req);
         
         return res.status(201).json({
             success: true,
@@ -170,7 +171,7 @@ const updateCourse = async (req, res) => {
         const courseId = req.params.id;
         const userId = req.user.id;
         const userRole = req.user.role;
-        const { title, description, code, credit, semester } = req.body;
+        const { title, description, code, credit, semester, facultyId, isActive } = req.body;
 
         // Find course without faculty check first
         const course = await Course.findOne({
@@ -188,7 +189,7 @@ const updateCourse = async (req, res) => {
         }
 
         // Check permissions - allow both admin and course creator
-        if (userRole !== 'admin' && course.facultyId !== userId) {
+        if (userRole?.toLowerCase() !== 'admin' && course.facultyId !== userId) {
             return res.status(403).json({
                 success: false,
                 message: "You don't have permission to update this course"
@@ -216,7 +217,9 @@ const updateCourse = async (req, res) => {
             description: description || course.description,
             code: code || course.code,
             credit: credit || course.credit,
-            semester: semester || course.semester
+            semester: semester || course.semester,
+            facultyId: facultyId !== undefined ? facultyId : course.facultyId,
+            isActive: isActive !== undefined ? isActive : course.isActive
         });
 
         await createActivityLog(userId, 'updated', 'course', courseId, `Updated course: ${course.title}`, req);
@@ -259,7 +262,7 @@ const deleteCourse = async (req, res) => {
         }
 
         // Check permissions - allow both admin and course creator
-        if (userRole !== 'admin' && course.facultyId !== userId) {
+        if (userRole.toLowerCase() !== 'admin' && course.facultyId !== userId) {
             return res.status(403).json({
                 success: false,
                 message: "You don't have permission to delete this course"

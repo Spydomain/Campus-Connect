@@ -229,7 +229,6 @@ const AdminDashboard = () => {
                   {[
                     { title: "Demo Requests", icon: FaClipboardList, color: "text-blue-600", bg: "bg-blue-50", hover: "hover:border-blue-200 hover:bg-blue-50/50", route: '/admin/demo-requests' },
                     { title: "Manage Users", icon: FaUsers, color: "text-blue-600", bg: "bg-blue-50", hover: "hover:border-blue-200 hover:bg-blue-50/50", route: '/user-management' },
-                    { title: "Add New User", icon: FaUserPlus, color: "text-emerald-600", bg: "bg-emerald-50", hover: "hover:border-emerald-200 hover:bg-emerald-50/50", route: '/user-management' },
                     { title: "Manage Courses", icon: FaBook, color: "text-purple-600", bg: "bg-purple-50", hover: "hover:border-purple-200 hover:bg-purple-50/50", route: '/courses' },
                     { title: "System Logs", icon: FaChartBar, color: "text-orange-600", bg: "bg-orange-50", hover: "hover:border-orange-200 hover:bg-orange-50/50", route: '/activity-logs' }
                   ].map((action, idx) => (

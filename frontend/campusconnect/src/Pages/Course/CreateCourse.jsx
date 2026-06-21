@@ -1,18 +1,36 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FaArrowLeft, FaPlus } from 'react-icons/fa';
-import { createCourse } from '../../API/API';
+import { createCourse, getAllUsers } from '../../API/API';
 import toast from 'react-hot-toast';
 
 const CreateCourse = () => {
   const navigate = useNavigate();
+  const [faculties, setFaculties] = useState([]);
   const [formData, setFormData] = useState({
     title: '',
     description: '',
     code: '',
     credit: '',
-    semester: ''
+    semester: '',
+    facultyId: '',
+    isActive: true
   });
+
+  useEffect(() => {
+    const fetchFaculties = async () => {
+      try {
+        const res = await getAllUsers();
+        if (res.data?.success) {
+          const facultyList = res.data.users.filter(u => u.role === 'faculty');
+          setFaculties(facultyList);
+        }
+      } catch (err) {
+        console.error("Failed to fetch faculties", err);
+      }
+    };
+    fetchFaculties();
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -116,6 +134,35 @@ const CreateCourse = () => {
                   <option key={num} value={num}>Semester {num}</option>
                 ))}
               </select>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                Assign Faculty
+              </label>
+              <select
+                value={formData.facultyId}
+                onChange={(e) => setFormData({...formData, facultyId: e.target.value})}
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none bg-white"
+              >
+                <option value="">No Faculty Assigned</option>
+                {faculties.map(faculty => (
+                  <option key={faculty.id} value={faculty.id}>{faculty.name || faculty.username} ({faculty.email})</option>
+                ))}
+              </select>
+            </div>
+
+            <div className="flex items-center gap-3 bg-gray-50 p-4 rounded-lg border border-gray-200">
+              <input
+                type="checkbox"
+                id="isActive"
+                checked={formData.isActive}
+                onChange={(e) => setFormData({...formData, isActive: e.target.checked})}
+                className="w-5 h-5 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer"
+              />
+              <label htmlFor="isActive" className="text-sm font-medium text-gray-800 cursor-pointer">
+                Course is Active
+              </label>
             </div>
 
             <div className="flex gap-4 pt-6">

@@ -30,6 +30,7 @@ import StudentProfile from './Pages/Student/StudentProfile';
 import FacultyDashboard from './Pages/Faculty/FacultyDashboard'
 import FacultyProfile from './Pages/Faculty/FacultyProfile'
 import AdminDemoRequests from './Pages/Admin/AdminDemoRequests';
+import Opportunities from './Pages/Opportunities';
 
 const ProtectedRoute = ({ element: Element, allowedRoles }) => {
   let user = {};
@@ -68,6 +69,7 @@ function App() {
         <Route path='/events' element={<Events/>} />
         <Route path='/courses' element={<Courses/>} />
         <Route path="/notes" element={<Notes />} />
+        <Route path="/opportunities" element={<Opportunities />} />
         <Route 
           path="/enrollments" 
           element={

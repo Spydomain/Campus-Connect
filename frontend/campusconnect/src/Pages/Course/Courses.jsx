@@ -12,9 +12,9 @@ const Courses = () => {
   const [user, setUser] = useState(null);
   const [userRole, setUserRole] = useState('');
 
-  // Updated permission check function
   const canModifyCourse = () => {
-    return userRole === 'admin' || userRole === 'faculty';
+    const role = (userRole || '').toLowerCase();
+    return role === 'admin' || role === 'faculty';
   };
 
   useEffect(() => {

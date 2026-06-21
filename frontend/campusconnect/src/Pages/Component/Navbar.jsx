@@ -4,7 +4,7 @@ import { jwtDecode } from "jwt-decode";
 import {
   FaHome, FaBullhorn, FaCalendarAlt, FaBook, FaStickyNote,
   FaUserGraduate, FaSignInAlt, FaSignOutAlt, FaUserPlus, FaTimes,
-  FaUser, FaCog, FaTachometerAlt, FaArrowRight
+  FaUser, FaCog, FaTachometerAlt, FaArrowRight, FaBriefcase
 } from "react-icons/fa";
 
 const Navbar = () => {
@@ -117,6 +117,7 @@ const Navbar = () => {
                 <Link to="/announcements" className="flex items-center gap-2 px-3 py-2 rounded-lg text-gray-700 hover:text-blue-600 hover:bg-blue-50/50 transition-all font-medium"><FaBullhorn /> Announcements</Link>
                 <Link to="/events" className="flex items-center gap-2 px-3 py-2 rounded-lg text-gray-700 hover:text-blue-600 hover:bg-blue-50/50 transition-all font-medium"><FaCalendarAlt /> Events</Link>
                 <Link to="/courses" className="flex items-center gap-2 px-3 py-2 rounded-lg text-gray-700 hover:text-blue-600 hover:bg-blue-50/50 transition-all font-medium"><FaBook /> Courses</Link>
+                <Link to="/opportunities" className="flex items-center gap-2 px-3 py-2 rounded-lg text-gray-700 hover:text-blue-600 hover:bg-blue-50/50 transition-all font-medium"><FaBriefcase /> Opportunities</Link>
                 <Link to="/notes" className="flex items-center gap-2 px-3 py-2 rounded-lg text-gray-700 hover:text-blue-600 hover:bg-blue-50/50 transition-all font-medium"><FaStickyNote /> Notes</Link>
                 <Link to="/enrollments" className="flex items-center gap-2 px-3 py-2 rounded-lg text-gray-700 hover:text-blue-600 hover:bg-blue-50/50 transition-all font-medium"><FaUserGraduate /> Enrollments</Link>
               </div>
@@ -215,6 +216,7 @@ const Navbar = () => {
               <Link to="/announcements" className="flex items-center gap-2 text-gray-800 hover:text-blue-600" onClick={() => setOpen(false)}><FaBullhorn /> Announcements</Link>
               <Link to="/events" className="flex items-center gap-2 text-gray-800 hover:text-blue-600" onClick={() => setOpen(false)}><FaCalendarAlt /> Events</Link>
               <Link to="/courses" className="flex items-center gap-2 text-gray-800 hover:text-blue-600" onClick={() => setOpen(false)}><FaBook /> Courses</Link>
+              <Link to="/opportunities" className="flex items-center gap-2 text-gray-800 hover:text-blue-600" onClick={() => setOpen(false)}><FaBriefcase /> Opportunities</Link>
               <Link to="/notes" className="flex items-center gap-2 text-gray-800 hover:text-blue-600" onClick={() => setOpen(false)}><FaStickyNote /> Notes</Link>
               <Link to="/enrollments" className="flex items-center gap-2 text-gray-800 hover:text-blue-600" onClick={() => setOpen(false)}><FaUserGraduate /> Enrollments</Link>
               

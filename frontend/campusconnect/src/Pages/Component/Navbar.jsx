@@ -5,7 +5,7 @@ import {
   FaHome, FaBullhorn, FaCalendarAlt, FaBook, FaStickyNote,
   FaUserGraduate, FaSignInAlt, FaSignOutAlt, FaUserPlus, FaTimes,
   FaUser, FaCog, FaTachometerAlt, FaArrowRight, FaBriefcase,
-  FaChevronDown, FaBars
+  FaChevronDown, FaBars, FaParking, FaUtensils
 } from "react-icons/fa";
 
 const Navbar = () => {
@@ -82,6 +82,10 @@ const Navbar = () => {
         return '/facultydashboard';
       case 'student':
         return '/studentdashboard';
+      case 'guard':
+        return '/guard-dashboard';
+      case 'cafeteria_staff':
+        return '/cafeteria-staff';
       default:
         return '/dashboard';
     }
@@ -126,7 +130,7 @@ const Navbar = () => {
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between h-full px-6">
         {/* Left: Logo & Brand */}
-        <div className="flex-1 md:flex-initial md:w-1/4 flex items-center justify-start">
+        <div className="flex-1 md:flex-initial md:w-[15%] flex items-center justify-start">
           <button 
             onClick={() => {
               if (role === 'admin') navigate('/admindashboard');
@@ -149,7 +153,7 @@ const Navbar = () => {
         </div>
 
         {/* Center: Desktop Navigation Links */}
-        <div className="hidden md:flex md:w-2/4 justify-center items-center">
+        <div className="hidden md:flex md:w-3/5 justify-center items-center">
           {!token ? (
             <div className="flex space-x-1">
               <a
@@ -172,20 +176,35 @@ const Navbar = () => {
               </a>
             </div>
           ) : (
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-0.5">
               {[
-                { path: getDashboardRoute(), label: "Dashboard", icon: <FaTachometerAlt /> },
-                { path: "/announcements", label: "Announcements", icon: <FaBullhorn /> },
-                { path: "/events", label: "Events", icon: <FaCalendarAlt /> },
-                { path: "/courses", label: "Courses", icon: <FaBook /> },
-                { path: "/opportunities", label: "Opportunities", icon: <FaBriefcase /> },
-                { path: "/notes", label: "Notes", icon: <FaStickyNote /> },
-                { path: "/enrollments", label: "Enrollments", icon: <FaUserGraduate /> },
+                ...(role === 'guard'
+                  ? [
+                      { path: getDashboardRoute(), label: "Dashboard", icon: <FaTachometerAlt /> },
+                      { path: "/parking", label: "Parking", icon: <FaParking /> },
+                    ]
+                  : role === 'cafeteria_staff'
+                  ? [
+                      { path: getDashboardRoute(), label: "Dashboard", icon: <FaTachometerAlt /> },
+                      { path: "/cafeteria", label: "Cafeteria", icon: <FaUtensils /> },
+                    ]
+                  : [
+                      { path: getDashboardRoute(), label: "Dashboard", icon: <FaTachometerAlt /> },
+                      { path: "/announcements", label: "Announcements", icon: <FaBullhorn /> },
+                      { path: "/events", label: "Events", icon: <FaCalendarAlt /> },
+                      { path: "/courses", label: "Courses", icon: <FaBook /> },
+                      { path: "/opportunities", label: "Opportunities", icon: <FaBriefcase /> },
+                      { path: "/notes", label: "Notes", icon: <FaStickyNote /> },
+                      { path: "/enrollments", label: "Enrollments", icon: <FaUserGraduate /> },
+                      { path: "/parking", label: "Parking", icon: <FaParking /> },
+                      { path: "/cafeteria", label: "Cafeteria", icon: <FaUtensils /> },
+                    ]
+                ),
               ].map((item) => (
                 <Link
                   key={item.path}
                   to={item.path}
-                  className={`flex items-center gap-1.5 px-2 py-2 rounded-xl text-[13px] font-medium transition-all duration-200 whitespace-nowrap ${
+                  className={`flex items-center gap-1 px-2 py-1.5 rounded-lg text-[12px] font-medium transition-all duration-200 whitespace-nowrap ${
                     isActive(item.path)
                       ? "text-indigo-600 bg-indigo-50/80 shadow-xs shadow-indigo-100/10"
                       : "text-slate-600 hover:text-indigo-600 hover:bg-slate-50/60"
@@ -200,7 +219,7 @@ const Navbar = () => {
         </div>
 
         {/* Right: Actions */}
-        <div className="hidden md:flex md:w-1/4 justify-end items-center">
+        <div className="hidden md:flex md:w-[20%] justify-end items-center">
           {!token ? (
             <div className="flex items-center gap-4">
               <Link
@@ -363,15 +382,28 @@ const Navbar = () => {
               
               {/* Menu Links */}
               <div className="flex flex-col space-y-1">
-                {[
-                  { path: getDashboardRoute(), label: "Dashboard", icon: <FaTachometerAlt /> },
-                  { path: "/announcements", label: "Announcements", icon: <FaBullhorn /> },
-                  { path: "/events", label: "Events", icon: <FaCalendarAlt /> },
-                  { path: "/courses", label: "Courses", icon: <FaBook /> },
-                  { path: "/opportunities", label: "Opportunities", icon: <FaBriefcase /> },
-                  { path: "/notes", label: "Notes", icon: <FaStickyNote /> },
-                  { path: "/enrollments", label: "Enrollments", icon: <FaUserGraduate /> },
-                ].map((item) => (
+                {(role === 'guard'
+                  ? [
+                      { path: getDashboardRoute(), label: "Dashboard", icon: <FaTachometerAlt /> },
+                      { path: "/parking", label: "Parking", icon: <FaParking /> },
+                    ]
+                  : role === 'cafeteria_staff'
+                  ? [
+                      { path: getDashboardRoute(), label: "Dashboard", icon: <FaTachometerAlt /> },
+                      { path: "/cafeteria", label: "Cafeteria", icon: <FaUtensils /> },
+                    ]
+                  : [
+                      { path: getDashboardRoute(), label: "Dashboard", icon: <FaTachometerAlt /> },
+                      { path: "/announcements", label: "Announcements", icon: <FaBullhorn /> },
+                      { path: "/events", label: "Events", icon: <FaCalendarAlt /> },
+                      { path: "/courses", label: "Courses", icon: <FaBook /> },
+                      { path: "/opportunities", label: "Opportunities", icon: <FaBriefcase /> },
+                      { path: "/notes", label: "Notes", icon: <FaStickyNote /> },
+                      { path: "/enrollments", label: "Enrollments", icon: <FaUserGraduate /> },
+                      { path: "/parking", label: "Parking", icon: <FaParking /> },
+                      { path: "/cafeteria", label: "Cafeteria", icon: <FaUtensils /> },
+                    ]
+                ).map((item) => (
                   <Link
                     key={item.path}
                     to={item.path}

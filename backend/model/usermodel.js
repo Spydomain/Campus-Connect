@@ -37,7 +37,7 @@ module.exports = (sequelize) => {
       },
 
       role: {
-        type: DataTypes.ENUM("student", "faculty", "admin"),
+        type: DataTypes.ENUM("student", "faculty", "admin", "guard", "cafeteria_staff"),
         allowNull: false,
         defaultValue: "student",
       }

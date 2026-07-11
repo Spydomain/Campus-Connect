@@ -41,6 +41,8 @@ function Login() {
           if (role === "admin") navigate("/admindashboard");
           else if (role === "faculty") navigate("/facultydashboard");
           else if (role === "student") navigate("/studentdashboard");
+          else if (role === "guard") navigate("/guard-dashboard");
+          else if (role === "cafeteria_staff") navigate("/cafeteria-staff");
           else navigate("/");
         }, 500);
       } else {

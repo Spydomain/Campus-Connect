@@ -8,6 +8,9 @@ const Announcement = require("./announcementmodel")(sequelize);
 const Event = require("./eventmodel")(sequelize);
 const Notes = require("./notesmodel")(sequelize);
 const ActivityLog = require("./activitylogmodel")(sequelize);
+const ParkingSlot = require("./parkingslotmodel")(sequelize);
+const MenuItem = require("./menuitemmodel")(sequelize);
+const CafeteriaOrder = require("./cafeteriaordermodel")(sequelize);
 
 // Create models object
 const models = {
@@ -18,6 +21,9 @@ const models = {
   Event,
   Notes,
   ActivityLog,
+  ParkingSlot,
+  MenuItem,
+  CafeteriaOrder,
 };
 
 // Set up associations

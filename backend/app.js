@@ -29,5 +29,7 @@ app.use('/api/event/', require("./route/eventRoute"));
 app.use('/api/activity-log', require("./route/activitylogRoute"));
 app.use('/api/notes', require("./route/notesRoute"));
 app.use('/api/demo', require("./route/demoRoute"));
+app.use('/api/parking', require("./route/parkingRoute"));
+app.use('/api/cafeteria', require("./route/cafeteriaRoute"));
 
 module.exports = app;

@@ -8,6 +8,17 @@ const ApiFormData = axios.create({
     },
 });
 
+ApiFormData.interceptors.request.use(
+  (config) => {
+    const token = localStorage.getItem('token');
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+    return config;
+  },
+  (error) => Promise.reject(error)
+);
+
 const Api = axios.create({
     baseURL: import.meta.env.VITE_API_BASE_URL,
     withCredentials: true,
@@ -64,18 +75,28 @@ Api.interceptors.request.use(
 Api.interceptors.response.use(
   (response) => response,
   (error) => {
-    console.error('Response Error:', {
-      url: error.config?.url,
-      status: error.response?.status,
-      message: error.response?.data?.message || error.message,
-      data: error.response?.data
-    });
+    const url = error.config?.url || '';
+    const status = error.response?.status;
+    const msg = error.response?.data?.message || error.message;
     
-    if (error.response?.status === 401) {
-      // Clear all auth data on 401
-      localStorage.removeItem('token');
-      localStorage.removeItem('user');
-      window.location.href = '/login';
+    console.error('Response Error:', { url, status, message: msg });
+
+    if (status === 401 && !url.includes('/login')) {
+      const token = localStorage.getItem('token');
+      if (token) {
+        try {
+          const payload = JSON.parse(atob(token.split('.')[1]));
+          if (payload.exp * 1000 < Date.now()) {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = '/login';
+          }
+        } catch (e) {
+          localStorage.removeItem('token');
+          localStorage.removeItem('user');
+          window.location.href = '/login';
+        }
+      }
     }
     return Promise.reject(error);
   }
@@ -533,6 +554,148 @@ export const updateDemoStatus = async (id, status) => {
     return response;
   } catch (error) {
     console.error("Error updating demo status:", error);
+    throw error;
+  }
+};
+
+// Parking APIs
+export const getAllParkingSlots = async () => {
+  try {
+    const response = await Api.get('/api/parking/slots');
+    return response;
+  } catch (error) {
+    console.error("Error fetching parking slots:", error);
+    throw error;
+  }
+};
+
+export const createParkingSlot = async (data) => {
+  try {
+    const response = await Api.post('/api/parking/slots', data);
+    return response;
+  } catch (error) {
+    console.error("Error creating parking slot:", error);
+    throw error;
+  }
+};
+
+export const updateParkingSlot = async (id, data) => {
+  try {
+    const response = await Api.put(`/api/parking/slots/${id}`, data);
+    return response;
+  } catch (error) {
+    console.error("Error updating parking slot:", error);
+    throw error;
+  }
+};
+
+export const deleteParkingSlot = async (id) => {
+  try {
+    const response = await Api.delete(`/api/parking/slots/${id}`);
+    return response;
+  } catch (error) {
+    console.error("Error deleting parking slot:", error);
+    throw error;
+  }
+};
+
+export const toggleParkingSlot = async (id, vehicleNumber) => {
+  try {
+    const response = await Api.put(`/api/parking/slots/${id}/toggle`, { vehicleNumber });
+    return response;
+  } catch (error) {
+    console.error("Error toggling parking slot:", error);
+    throw error;
+  }
+};
+
+// Cafeteria APIs
+export const getAllMenuItems = async () => {
+  try {
+    const response = await Api.get('/api/cafeteria/items');
+    return response;
+  } catch (error) {
+    console.error("Error fetching menu items:", error);
+    throw error;
+  }
+};
+
+export const createMenuItem = async (formData) => {
+  try {
+    const response = await ApiFormData.post('/api/cafeteria/items', formData);
+    return response;
+  } catch (error) {
+    console.error("Error creating menu item:", error);
+    throw error;
+  }
+};
+
+export const updateMenuItem = async (id, formData) => {
+  try {
+    const response = await ApiFormData.put(`/api/cafeteria/items/${id}`, formData);
+    return response;
+  } catch (error) {
+    console.error("Error updating menu item:", error);
+    throw error;
+  }
+};
+
+export const deleteMenuItem = async (id) => {
+  try {
+    const response = await Api.delete(`/api/cafeteria/items/${id}`);
+    return response;
+  } catch (error) {
+    console.error("Error deleting menu item:", error);
+    throw error;
+  }
+};
+
+export const placeCafeteriaOrder = async (data) => {
+  try {
+    const response = await Api.post('/api/cafeteria/orders', data);
+    return response;
+  } catch (error) {
+    console.error("Error placing order:", error);
+    throw error;
+  }
+};
+
+export const getAllCafeteriaOrders = async () => {
+  try {
+    const response = await Api.get('/api/cafeteria/orders');
+    return response;
+  } catch (error) {
+    console.error("Error fetching orders:", error);
+    throw error;
+  }
+};
+
+export const getMyCafeteriaOrders = async () => {
+  try {
+    const response = await Api.get('/api/cafeteria/orders/my');
+    return response;
+  } catch (error) {
+    console.error("Error fetching my orders:", error);
+    throw error;
+  }
+};
+
+export const updateCafeteriaOrderStatus = async (id, status) => {
+  try {
+    const response = await Api.put(`/api/cafeteria/orders/${id}/status`, { status });
+    return response;
+  } catch (error) {
+    console.error("Error updating order status:", error);
+    throw error;
+  }
+};
+
+export const getCafeteriaStats = async () => {
+  try {
+    const response = await Api.get('/api/cafeteria/stats');
+    return response;
+  } catch (error) {
+    console.error("Error fetching cafeteria stats:", error);
     throw error;
   }
 };

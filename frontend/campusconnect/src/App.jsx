@@ -32,6 +32,10 @@ import FacultyDashboard from './Pages/Faculty/FacultyDashboard'
 import FacultyProfile from './Pages/Faculty/FacultyProfile'
 import AdminDemoRequests from './Pages/Admin/AdminDemoRequests';
 import Opportunities from './Pages/Opportunities';
+import Parking from './Pages/Parking/Parking';
+import GuardDashboard from './Pages/Parking/GuardDashboard';
+import Cafeteria from './Pages/Cafeteria/Cafeteria';
+import CafeteriaStaff from './Pages/Cafeteria/CafeteriaStaff';
 
 const ProtectedRoute = ({ element: Element, allowedRoles }) => {
   let user = {};
@@ -63,7 +67,7 @@ function App() {
     <Router>
       <Toaster/>
       <Navbar/>
-      <div className="pt-0.5 px-0"></div>
+      <div className="pt-20 min-h-screen">
       <Routes>
         <Route path='/' element={<Homepage/>} />
         <Route path='/announcements' element={<Announcements/>} />
@@ -76,7 +80,7 @@ function App() {
           element={
             <ProtectedRoute 
               element={<Enrollments />} 
-              allowedRoles={['admin', 'student', 'faculty']} 
+            allowedRoles={['admin', 'student', 'faculty']} 
             />
           } 
         />
@@ -214,7 +218,36 @@ function App() {
             allowedRoles={['faculty', 'admin']} 
           />
         } />
+
+        {/* Parking Routes */}
+        <Route path="/parking" element={
+          <ProtectedRoute 
+            element={<Parking />} 
+            allowedRoles={['admin', 'student', 'faculty', 'guard']} 
+          />
+        } />
+        <Route path="/guard-dashboard" element={
+          <ProtectedRoute 
+            element={<GuardDashboard />} 
+            allowedRoles={['admin', 'guard']} 
+          />
+        } />
+
+        {/* Cafeteria Routes */}
+        <Route path="/cafeteria" element={
+          <ProtectedRoute 
+            element={<Cafeteria />} 
+            allowedRoles={['admin', 'student', 'faculty', 'cafeteria_staff']} 
+          />
+        } />
+        <Route path="/cafeteria-staff" element={
+          <ProtectedRoute 
+            element={<CafeteriaStaff />} 
+            allowedRoles={['admin', 'cafeteria_staff']} 
+          />
+        } />
       </Routes>
+      </div>
       <Footer />
     </Router>
   )

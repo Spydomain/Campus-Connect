@@ -1,6 +1,7 @@
 import { Route, BrowserRouter as Router, Routes, Navigate } from 'react-router-dom'
 import './App.css'
 import Navbar from './Pages/Component/Navbar'
+import Footer from './Pages/Component/Footer'
 import { Toaster } from 'react-hot-toast'
 import Homepage from './Pages/Homepage'
 import Login from './Pages/Login'
@@ -214,6 +215,7 @@ function App() {
           />
         } />
       </Routes>
+      <Footer />
     </Router>
   )
 }

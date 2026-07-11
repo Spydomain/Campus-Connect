@@ -153,63 +153,145 @@ const Homepage = () => {
             <p className="text-lg text-gray-500">We've eliminated the bloat of traditional LMS platforms to deliver a streamlined, intuitive experience for your entire institution.</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[250px]">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 auto-rows-fr">
             {/* Large Feature Card (Spans 2 cols) */}
-            <div className="md:col-span-2 bg-gradient-to-br from-indigo-50 to-blue-50 rounded-3xl p-8 border border-blue-100/50 flex flex-col justify-between group hover:shadow-lg transition-all duration-300">
+            <div className="md:col-span-2 bg-gradient-to-br from-slate-50 to-blue-50/30 rounded-3xl p-8 border border-slate-100 flex flex-col justify-between group hover:shadow-xl transition-all duration-300 hover:border-blue-100/50">
               <div>
-                <div className="w-12 h-12 bg-white rounded-2xl shadow-sm flex items-center justify-center mb-6 border border-gray-100">
+                <div className="w-12 h-12 bg-white rounded-2xl shadow-xs flex items-center justify-center mb-6 border border-slate-100 transition-transform duration-300 group-hover:scale-110">
                   <FaChartLine className="text-blue-600 text-xl" />
                 </div>
-                <h4 className="text-2xl font-bold text-gray-900 mb-2">Real-time Analytics Dashboard</h4>
-                <p className="text-gray-600 max-w-sm">Track engagement, course progress, and cafeteria orders in real-time with beautiful, interactive charts.</p>
+                <h4 className="text-2xl font-bold text-slate-900 mb-2">Real-time Analytics Dashboard</h4>
+                <p className="text-slate-600 max-w-sm text-sm leading-relaxed">Track engagement, course progress, and cafeteria orders in real-time with beautiful, interactive charts.</p>
               </div>
-              {/* CSS Decorative Chart replacing the image */}
-              <div className="self-end w-4/5 h-28 bg-white/60 backdrop-blur-md rounded-t-xl border-t border-x border-white/80 p-5 flex items-end gap-3 overflow-hidden shadow-sm">
-                {[30, 50, 45, 80, 60, 95, 75, 100].map((h, i) => (
-                  <div key={i} className="relative flex-1 h-full flex items-end group/bar">
-                    <div className="w-full bg-gradient-to-t from-blue-500 to-blue-400 rounded-sm transition-all duration-700 ease-out hover:opacity-80 cursor-pointer" style={{ height: `${h}%` }}></div>
-                    {/* Tooltip on hover */}
-                    <div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover/bar:opacity-100 transition-opacity z-10 whitespace-nowrap">+{h}%</div>
+              
+              {/* CSS Decorative Chart */}
+              <div className="self-stretch w-full bg-white rounded-2xl border border-slate-100 p-5 mt-6 shadow-xs flex flex-col transition-all duration-300 group-hover:border-indigo-100/60">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span className="text-xs font-semibold text-slate-700">Platform Active Sessions</span>
                   </div>
-                ))}
+                  <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full">+24.5%</span>
+                </div>
+                <div className="flex items-end gap-2.5 h-28 pt-2">
+                  {[30, 48, 42, 68, 55, 82, 70, 95, 62, 88].map((h, i) => (
+                    <div key={i} className="flex-1 flex flex-col items-center gap-1.5 group/bar h-full justify-end">
+                      <div 
+                        className="w-full bg-gradient-to-t from-indigo-500 to-blue-500 rounded-t-md hover:from-indigo-600 hover:to-blue-600 transition-all duration-300 relative shadow-xs" 
+                        style={{ height: `${h}%` }}
+                      >
+                        <div className="absolute -top-7 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[9px] px-1.5 py-0.5 rounded opacity-0 group-hover/bar:opacity-100 transition-opacity z-10 shadow-xs pointer-events-none whitespace-nowrap">
+                          +{h}%
+                        </div>
+                      </div>
+                      <span className="text-[9px] text-slate-400 font-mono">D{i+1}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
 
             {/* Standard Feature Card */}
-            <div className="bg-white rounded-3xl p-8 border border-gray-200 shadow-sm hover:shadow-lg transition-all duration-300 hover:border-gray-300 flex flex-col justify-between">
+            <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-xs hover:shadow-xl transition-all duration-300 hover:border-slate-300 flex flex-col justify-between group">
               <div>
-                <div className="w-12 h-12 bg-purple-50 rounded-2xl flex items-center justify-center mb-6 border border-purple-100">
+                <div className="w-12 h-12 bg-purple-50 rounded-2xl flex items-center justify-center mb-6 border border-purple-100 transition-transform duration-300 group-hover:scale-110">
                   <FaBookOpen className="text-purple-600 text-xl" />
                 </div>
-                <h4 className="text-xl font-bold text-gray-900 mb-2">Academic Core</h4>
-                <p className="text-gray-500 text-sm">Seamless course enrollments, grade management, and secure notes sharing.</p>
+                <h4 className="text-xl font-bold text-slate-900 mb-2">Academic Core</h4>
+                <p className="text-slate-500 text-sm leading-relaxed">Seamless course enrollments, grade management, and secure notes sharing.</p>
+              </div>
+
+              {/* Course Progress Mockup */}
+              <div className="mt-6 bg-slate-50/70 border border-slate-100 rounded-2xl p-5 space-y-3.5 transition-all duration-300 group-hover:bg-slate-50 group-hover:border-purple-100/50">
+                <div className="flex justify-between items-center text-xs font-semibold text-slate-700">
+                  <span>Active Courses</span>
+                  <span className="text-purple-600 font-bold bg-purple-50 px-2 py-0.5 rounded-full text-[10px]">Enrollment</span>
+                </div>
+                <div className="space-y-3">
+                  {[
+                    { name: "Web Systems", grade: "A", progress: 92, color: "from-indigo-500 to-blue-500" },
+                    { name: "Database Eng.", grade: "A-", progress: 87, color: "from-purple-500 to-indigo-500" }
+                  ].map((course, idx) => (
+                    <div key={idx} className="space-y-1.5">
+                      <div className="flex justify-between text-[11px]">
+                        <span className="text-slate-600 font-semibold">{course.name}</span>
+                        <span className="text-slate-800 font-bold">{course.grade}</span>
+                      </div>
+                      <div className="w-full bg-slate-200/50 h-1.5 rounded-full overflow-hidden">
+                        <div className={`h-full bg-gradient-to-r ${course.color} rounded-full`} style={{ width: `${course.progress}%` }}></div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
 
             {/* Standard Feature Card */}
-            <div className="bg-white rounded-3xl p-8 border border-gray-200 shadow-sm hover:shadow-lg transition-all duration-300 hover:border-gray-300 flex flex-col justify-between">
+            <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-xs hover:shadow-xl transition-all duration-300 hover:border-slate-300 flex flex-col justify-between group">
               <div>
-                <div className="w-12 h-12 bg-emerald-50 rounded-2xl flex items-center justify-center mb-6 border border-emerald-100">
+                <div className="w-12 h-12 bg-emerald-50 rounded-2xl flex items-center justify-center mb-6 border border-emerald-100 transition-transform duration-300 group-hover:scale-110">
                   <FaCoffee className="text-emerald-600 text-xl" />
                 </div>
-                <h4 className="text-xl font-bold text-gray-900 mb-2">Smart Campus</h4>
-                <p className="text-gray-500 text-sm">Digital food ordering, cafeteria tracking, and parking management system.</p>
+                <h4 className="text-xl font-bold text-slate-900 mb-2">Smart Campus</h4>
+                <p className="text-slate-500 text-sm leading-relaxed">Digital food ordering, cafeteria tracking, and parking management system.</p>
+              </div>
+
+              {/* Campus Capacity Mockup */}
+              <div className="mt-6 bg-slate-50/70 border border-slate-100 rounded-2xl p-5 space-y-3.5 transition-all duration-300 group-hover:bg-slate-50 group-hover:border-emerald-100/50">
+                <div className="flex justify-between items-center text-xs font-semibold text-slate-700">
+                  <span>Campus Status</span>
+                  <span className="text-emerald-600 flex items-center gap-1 font-bold bg-emerald-50 px-2 py-0.5 rounded-full text-[10px]">
+                    <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"></span>Live
+                  </span>
+                </div>
+                <div className="space-y-3">
+                  {[
+                    { name: "Main Cafeteria", status: "Moderate", value: 45, color: "from-emerald-500 to-teal-500" },
+                    { name: "Parking Lot B", status: "Crowded", value: 85, color: "from-amber-500 to-orange-500" }
+                  ].map((item, idx) => (
+                    <div key={idx} className="space-y-1.5">
+                      <div className="flex justify-between text-[11px]">
+                        <span className="text-slate-600 font-semibold">{item.name}</span>
+                        <span className="text-slate-500 text-[10px]">{item.status} ({item.value}%)</span>
+                      </div>
+                      <div className="w-full bg-slate-200/50 h-1.5 rounded-full overflow-hidden">
+                        <div className={`h-full bg-gradient-to-r ${item.color} rounded-full`} style={{ width: `${item.value}%` }}></div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
 
             {/* Large Feature Card (Spans 2 cols) */}
-            <div className="md:col-span-2 bg-gray-900 rounded-3xl p-8 border border-gray-800 flex flex-col justify-between group hover:shadow-xl transition-all duration-300 relative overflow-hidden">
+            <div className="md:col-span-2 bg-slate-900 rounded-3xl p-8 border border-slate-800 flex flex-col justify-between group hover:shadow-xl transition-all duration-300 relative overflow-hidden">
               <div className="absolute right-0 top-0 w-64 h-64 bg-blue-500 rounded-full blur-[100px] opacity-20 group-hover:opacity-30 transition-opacity"></div>
               <div className="relative z-10">
-                <div className="w-12 h-12 bg-white/10 rounded-2xl backdrop-blur flex items-center justify-center mb-6 border border-white/10">
+                <div className="w-12 h-12 bg-white/10 rounded-2xl backdrop-blur flex items-center justify-center mb-6 border border-white/10 transition-transform duration-300 group-hover:scale-110">
                   <FaShieldAlt className="text-white text-xl" />
                 </div>
                 <h4 className="text-2xl font-bold text-white mb-2">Enterprise-Grade Security</h4>
-                <p className="text-gray-400 max-w-md">Strict Role-Based Access Control (RBAC), secure file sanitization, and data encryption built in from day one.</p>
+                <p className="text-gray-400 max-w-md text-sm leading-relaxed">Strict Role-Based Access Control (RBAC), secure file sanitization, and data encryption built in from day one.</p>
               </div>
-              <div className="relative z-10 flex gap-4">
-                <span className="px-3 py-1 bg-white/10 border border-white/10 rounded-full text-xs text-white/80 font-medium tracking-wide">JWT Auth</span>
-                <span className="px-3 py-1 bg-white/10 border border-white/10 rounded-full text-xs text-white/80 font-medium tracking-wide">Path Sanitization</span>
+
+              {/* Security Terminal Mockup */}
+              <div className="relative z-10 mt-6 bg-slate-950 border border-slate-800/80 rounded-2xl p-5 font-mono text-[10px] text-slate-400 space-y-2.5 transition-all duration-300 group-hover:border-slate-800">
+                <div className="flex items-center justify-between text-[9px] border-b border-slate-800 pb-2 text-slate-500">
+                  <span>security_gateway.log</span>
+                  <span className="text-emerald-500 font-semibold bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">SECURE</span>
+                </div>
+                <div className="space-y-1.5">
+                  <p className="text-slate-500">&gt; verifying user permission token...</p>
+                  <p className="flex items-center gap-1.5">
+                    <span className="text-indigo-400 font-semibold">user_role:</span>
+                    <span className="text-white bg-indigo-500/20 px-2 py-0.5 rounded border border-indigo-500/30 font-medium">faculty</span>
+                  </p>
+                  <p className="flex items-center gap-1.5">
+                    <span className="text-indigo-400 font-semibold">access_level:</span>
+                    <span className="text-emerald-400">restricted_admin (RBAC enabled)</span>
+                  </p>
+                  <p className="text-slate-500">&gt; transaction signature encrypted [AES-256]</p>
+                </div>
               </div>
             </div>
           </div>
@@ -217,26 +299,26 @@ const Homepage = () => {
       </div>
 
       {/* Interactive Value Prop / The Problem */}
-      <div id="solutions" className="py-24 bg-[#fafafa] scroll-mt-20">
+      <div id="solutions" className="py-24 bg-slate-50/50 border-t border-b border-slate-100 scroll-mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Why switch to CampusConnect?</h2>
-              <p className="text-lg text-gray-600 mb-8">Legacy university portals are fragmented. Students check one app for grades, another for food, and use emails for announcements. We unified it.</p>
+              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6 tracking-tight">Why switch to CampusConnect?</h2>
+              <p className="text-lg text-slate-600 mb-8 leading-relaxed">Legacy university portals are fragmented. Students check one app for grades, another for food, and use emails for announcements. We unified it.</p>
               
-              <div className="space-y-6">
+              <div className="space-y-4">
                 {[
-                  { icon: FaBullhorn, title: "Centralized Communication", desc: "No more missed emails. Push announcements directly to student dashboards." },
-                  { icon: FaCar, title: "Beyond Academics", desc: "Manage parking spots and cafeteria orders, reducing physical queues." },
-                  { icon: FaUniversity, title: "Full Administrative Control", desc: "Manage users, track activity logs, and oversee the entire institution from a command center." }
+                  { icon: FaBullhorn, title: "Centralized Communication", desc: "No more missed emails. Push announcements directly to student dashboards.", theme: "bg-blue-50 border-blue-100/50 text-blue-600" },
+                  { icon: FaCar, title: "Beyond Academics", desc: "Manage parking spots and cafeteria orders, reducing physical queues.", theme: "bg-indigo-50 border-indigo-100/50 text-indigo-600" },
+                  { icon: FaUniversity, title: "Full Administrative Control", desc: "Manage users, track activity logs, and oversee the entire campus from a centralized command center.", theme: "bg-purple-50 border-purple-100/50 text-purple-600" }
                 ].map((item, idx) => (
-                  <div key={idx} className="flex gap-4">
-                    <div className="flex-shrink-0 w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center border border-blue-200">
-                      <item.icon className="text-blue-600" />
+                  <div key={idx} className="flex gap-4 group cursor-default p-3 -ml-3 rounded-2xl hover:bg-white hover:shadow-md hover:shadow-slate-100/30 border border-transparent hover:border-slate-100 transition-all duration-200">
+                    <div className={`flex-shrink-0 w-12 h-12 rounded-2xl ${item.theme} flex items-center justify-center border shadow-xs transition-transform duration-300 group-hover:scale-110`}>
+                      <item.icon className="text-lg" />
                     </div>
                     <div>
-                      <h4 className="text-lg font-bold text-gray-900">{item.title}</h4>
-                      <p className="text-gray-500">{item.desc}</p>
+                      <h4 className="text-base font-bold text-slate-800 group-hover:text-indigo-600 transition-colors">{item.title}</h4>
+                      <p className="text-slate-500 text-sm leading-relaxed mt-1">{item.desc}</p>
                     </div>
                   </div>
                 ))}
@@ -245,17 +327,24 @@ const Homepage = () => {
             
             {/* Visual Right Side */}
             <div className="relative">
-              <div className="aspect-square rounded-full bg-blue-50 border border-blue-100 absolute -inset-4 md:-inset-8 -z-10 transform translate-x-8 translate-y-8"></div>
-              <div className="bg-white p-8 rounded-3xl shadow-xl border border-gray-200 relative z-10">
-                <FaComments className="text-4xl text-blue-600 mb-6 opacity-80" />
-                <blockquote className="text-2xl font-semibold text-gray-900 leading-snug mb-6">
+              {/* Glowing decorative circle */}
+              <div className="absolute right-0 top-0 w-72 h-72 bg-blue-400 rounded-full blur-[100px] opacity-15 transform translate-x-12 -translate-y-6 pointer-events-none"></div>
+              <div className="aspect-square rounded-full bg-blue-50/50 border border-blue-100/30 absolute -inset-4 md:-inset-8 -z-10 transform translate-x-8 translate-y-8"></div>
+              
+              <div className="bg-white/80 backdrop-blur-md p-8 rounded-3xl shadow-xl shadow-slate-100/50 border border-slate-200/80 relative z-10 hover:shadow-2xl hover:border-slate-300/50 transition-all duration-500 group">
+                <div className="w-12 h-12 bg-indigo-50 border border-indigo-100 rounded-2xl flex items-center justify-center mb-6 shadow-xs transition-transform duration-300 group-hover:scale-110">
+                  <FaComments className="text-xl text-indigo-600" />
+                </div>
+                <blockquote className="text-xl font-medium text-slate-800 leading-relaxed mb-6 italic">
                   "CampusConnect brings academics, communication, campus services, and student life together in one unified platform, creating a smarter campus experience."
                 </blockquote>
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-gray-200 rounded-full"></div>
+                  <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-indigo-500 to-blue-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/20 ring-4 ring-indigo-50">
+                    <FaGraduationCap className="text-xl" />
+                  </div>
                   <div>
-                    <div className="font-bold text-gray-900">The Vision</div>
-                    <div className="text-sm text-gray-500">Lean Canvas UVP</div>
+                    <div className="font-bold text-slate-900 leading-none">The Platform Vision</div>
+                    <div className="text-xs text-slate-400 font-medium mt-1.5 uppercase tracking-wider">Lean Canvas UVP</div>
                   </div>
                 </div>
               </div>
@@ -286,20 +375,7 @@ const Homepage = () => {
         </div>
       </div>
 
-      {/* Footer / Final CTA */}
-      <div className="bg-blue-600 py-20 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-blue-500 rounded-full blur-3xl opacity-50 transform translate-x-1/2 -translate-y-1/4 pointer-events-none"></div>
-        <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
-          <h2 className="text-4xl font-bold text-white mb-6">Ready to transform your institution?</h2>
-          <p className="text-blue-100 mb-10 text-lg md:text-xl">Join colleges and universities elevating their campus operations with CampusConnect.</p>
-          <button 
-            onClick={handleCtaClick}
-            className="px-8 py-4 text-base font-bold rounded-xl text-blue-600 bg-white hover:bg-gray-50 shadow-xl transition-all transform hover:-translate-y-1 inline-flex items-center justify-center"
-          >
-            {token ? 'Enter CampusConnect' : 'Sign in to Portal'}
-          </button>
-        </div>
-      </div>
+
       
     </div>
   );

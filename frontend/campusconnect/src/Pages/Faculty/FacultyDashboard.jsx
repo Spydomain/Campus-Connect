@@ -91,7 +91,7 @@ const fetchFacultyData = async (userData) => {
     if (announcements.length === 0) {
       try {
         console.log('🔄 Trying direct announcements call...');
-        const directAnnouncementRes = await axios.get('http://localhost:5000/api/announcement', {
+        const directAnnouncementRes = await axios.get('http://localhost:3000/api/announcement', {
           headers: { Authorization: `Bearer ${token}` }
         });
         
@@ -108,7 +108,7 @@ const fetchFacultyData = async (userData) => {
     if (events.length === 0) {
       try {
         console.log('🔄 Trying direct events call...');
-        const directEventRes = await axios.get('http://localhost:5000/api/event', {
+        const directEventRes = await axios.get('http://localhost:3000/api/event', {
           headers: { Authorization: `Bearer ${token}` }
         });
         

@@ -70,7 +70,7 @@ const StudentProfile = () => {
       const token = localStorage.getItem('token');
       
       // Update basic profile info (username, email)
-      const profileUpdateResponse = await fetch('http://localhost:5000/api/user/update-profile', {
+      const profileUpdateResponse = await fetch('http://localhost:3000/api/user/update-profile', {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -102,7 +102,7 @@ const StudentProfile = () => {
           return;
         }
 
-        const passwordResponse = await fetch('http://localhost:5000/api/user/change-password', {
+        const passwordResponse = await fetch('http://localhost:3000/api/user/change-password', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',

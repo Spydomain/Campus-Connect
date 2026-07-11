@@ -172,7 +172,7 @@ const Navbar = () => {
               </a>
             </div>
           ) : (
-            <div className="flex items-center space-x-1.5">
+            <div className="flex items-center gap-1">
               {[
                 { path: getDashboardRoute(), label: "Dashboard", icon: <FaTachometerAlt /> },
                 { path: "/announcements", label: "Announcements", icon: <FaBullhorn /> },
@@ -185,7 +185,7 @@ const Navbar = () => {
                 <Link
                   key={item.path}
                   to={item.path}
-                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-medium transition-all duration-200 ${
+                  className={`flex items-center gap-1.5 px-2 py-2 rounded-xl text-[13px] font-medium transition-all duration-200 whitespace-nowrap ${
                     isActive(item.path)
                       ? "text-indigo-600 bg-indigo-50/80 shadow-xs shadow-indigo-100/10"
                       : "text-slate-600 hover:text-indigo-600 hover:bg-slate-50/60"
